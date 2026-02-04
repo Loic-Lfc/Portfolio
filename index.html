@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portfolio Loïc Lefranc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="view-wrapper">
+
+        <div id="home-view" class="view-container">
+            <div class="header-bar">
+                <div class="collab-widget sfx-hover sfx-click" id="collabTrigger">
+                    <div class="collab-count">+3</div>
+                    <div class="collab-avatars">
+                        <img src="assets/Collaborateurs/nexan.jpg" alt="Nexan">
+                        <img src="assets/Collaborateurs/nagatow.jpg" alt="Nagatow">
+                        <img src="assets/Collaborateurs/minsqa.jpg" alt="Minsqa">
+                    </div>
+                </div>
+                <div class="top-right-info">
+                    <div class="mute-widget sfx-hover sfx-click" id="muteToggle">
+                        <i class="fas fa-volume-up" id="muteIcon"></i>
+                    </div>
+                    <div class="clock-widget"><i class="far fa-clock"></i> <span id="clockTime">--:--</span></div>
+                    <div class="profile-widget sfx-hover sfx-click" id="aboutTrigger">
+                        <img src="assets/pdp.png" alt="Profil">
+                    </div>
+                </div>
+            </div>
+
+            <div class="list-container-wrapper">
+                <div class="scroll-area" id="homeScroll">
+                    <div class="spacer"></div>
+                    <div class="section-card sfx-hover sfx-click" id="btn-open-showreel">
+                        <div class="card-jacket">
+                            <div style="color: var(--nintendo-red);"><i class="fas fa-tools"></i></div>
+                        </div>
+                        <div class="section-info">
+                            <div class="section-title">Work In Progress</div>
+                            <div class="section-subtitle">Bientôt disponible</div>
+                        </div>
+                    </div>
+
+                    <div class="section-card sfx-hover sfx-click" id="btn-open-projects">
+                        <div class="card-jacket">
+                            <div style="color: #8e24aa;"><i class="fas fa-gamepad"></i></div>
+                        </div>
+                        <div class="section-info">
+                            <div class="section-title">Projets</div>
+                            <div class="section-subtitle">Ouvrir le dossier</div>
+                        </div>
+                    </div>
+                    <div class="section-card sfx-hover sfx-click" id="btn-open-cv">
+                        <div class="card-jacket">
+                            <div style="color: var(--nintendo-green);"><i class="far fa-id-card"></i></div>
+                        </div>
+                        <div class="section-info">
+                            <div class="section-title">Parcours</div>
+                            <div class="section-subtitle">CV & Expériences</div>
+                        </div>
+                    </div>
+                    <div class="section-card sfx-hover sfx-click" id="btn-open-contact">
+                        <div class="card-jacket">
+                            <div style="color: #fb8c00;"><i class="far fa-paper-plane"></i></div>
+                        </div>
+                        <div class="section-info">
+                            <div class="section-title">Contact</div>
+                            <div class="section-subtitle">Me contacter</div>
+                        </div>
+                    </div>
+                    <div class="spacer"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="projects-view" class="view-container hidden">
+            <div class="header-bar" style="justify-content: flex-end;">
+                <div class="clock-widget"><i class="far fa-clock"></i> <span id="clockTime2">--:--</span></div>
+            </div>
+            <div class="projects-layout">
+                <div class="back-zone">
+                    <div class="parent-jacket-ghost sfx-hover sfx-back" id="backToHome">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <i class="fas fa-chevron-left nav-arrow"></i>
+                </div>
+                <div class="project-list-wrapper">
+                    <div class="scroll-area" id="projectScroll">
+                        <div class="spacer"></div>
+                        <div class="section-card project-item sfx-hover sfx-click" data-index="0">
+                            <div class="card-jacket">
+                                <div style="color: #e91e63"><i class="fas fa-film"></i></div>
+                            </div>
+                        </div>
+                        <div class="section-card project-item sfx-hover sfx-click" data-index="1">
+                            <div class="card-jacket">
+                                <div style="color: #3f51b5"><i class="fas fa-cube"></i></div>
+                            </div>
+                        </div>
+                        <div class="section-card project-item sfx-hover sfx-click" data-index="2">
+                            <div class="card-jacket">
+                                <div style="color: #009688"><i class="fas fa-image"></i></div>
+                            </div>
+                        </div>
+                        <div class="section-card project-item sfx-hover sfx-click" data-index="3">
+                            <div class="card-jacket">
+                                <div style="color: #ff5722"><i class="fas fa-video"></i></div>
+                            </div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+                </div>
+                <div class="project-details-zone">
+                    <h1 id="p-title">Chargement...</h1>
+                    <p id="p-desc">Sélectionnez un projet</p>
+                    <a href="#" id="p-link" class="access-btn sfx-hover sfx-click" target="_blank">
+                        Voir le projet <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                <div class="screenshot-strip-container">
+                    <div class="marquee-track" id="marqueeTrack"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cv-view" class="view-container hidden">
+            <div class="header-bar" style="justify-content: flex-end;">
+                <div class="clock-widget"><i class="far fa-clock"></i> <span id="clockTime4">--:--</span></div>
+            </div>
+            <div class="projects-layout">
+                <div class="back-zone">
+                    <div class="parent-jacket-ghost sfx-hover sfx-back" id="backToHomeFromCV">
+                        <i class="far fa-id-card"></i>
+                    </div>
+                    <i class="fas fa-chevron-left nav-arrow"></i>
+                </div>
+                <div class="timeline-zone">
+                    <h1 class="panel-title" style="margin-left: 30px;">Mon Parcours</h1>
+                    <div class="timeline-path">
+                        <div class="timeline-step step-4 active sfx-hover">
+                            <div class="step-icon"><i class="fas fa-university"></i></div>
+                            <div class="step-content"><span class="step-year">2025 - 2028</span>
+                                <h3>BUT MMI - Bordeaux</h3>
+                                <p>Métiers du Multimédia et de l'Internet. Formation polyvalente en web, design et
+                                    communication.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step step-3 sfx-hover">
+                            <div class="step-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="step-content"><span class="step-year">Juillet 2024</span>
+                                <h3>Baccalauréat Général</h3>
+                                <p>Spécialités Maths & NSI. Mention Bien. Lycée Bonaparte (Toulon).</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step step-2 sfx-hover">
+                            <div class="step-icon"><i class="fas fa-video"></i></div>
+                            <div class="step-content"><span class="step-year">2022</span>
+                                <h3>Début du Montage Vidéo</h3>
+                                <p>Apprentissage autodidacte sur Premiere Pro. Premiers projets freelance.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-step step-1 sfx-hover">
+                            <div class="step-icon"><i class="fas fa-paint-brush"></i></div>
+                            <div class="step-content"><span class="step-year">2021</span>
+                                <h3>Découverte du Graphisme</h3>
+                                <p>Premiers pas sur Photoshop et Illustrator. Création d'identités visuelles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cv-extras-zone">
+                    <div id="cv-preview-card" class="sfx-hover">
+                        <div class="cv-image-container">
+                            <i class="fas fa-file-pdf cv-placeholder"></i>
+                        </div>
+                        <div class="cv-hover-overlay sfx-click" id="viewCVBtn">
+                            <div class="download-btn" style="background: var(--nintendo-blue);"><i
+                                    class="fas fa-search-plus fa-lg"></i> Voir en grand</div>
+                        </div>
+                        <div class="cv-actions-footer">
+                            <a href="assets/Parcours/LoicLefrancCV.pdf" download="LoicLefrancCV.pdf"
+                                class="download-btn sfx-click"><i class="fas fa-file-download fa-lg"></i> Télécharger le
+                                CV (PDF)</a>
+                        </div>
+                    </div>
+                    <div class="skills-panel">
+                        <div class="panel-header"><i class="fas fa-chart-bar" style="color: var(--nintendo-blue);"></i>
+                            Compétences</div>
+                        <div class="wiiu-stat-row">
+                            <div class="stat-label-flex"><span>Anglais</span> <span class="stat-level-text">C1
+                                    (Avancé)</span></div>
+                            <div class="wiiu-stat-bar">
+                                <div class="wiiu-stat-fill fill-blue" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="wiiu-stat-row">
+                            <div class="stat-label-flex"><span>Espagnol</span> <span class="stat-level-text">B2
+                                    (Intermédiaire)</span></div>
+                            <div class="wiiu-stat-bar">
+                                <div class="wiiu-stat-fill fill-purple" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="panel-header" style="margin-top: 25px; margin-bottom: 15px; font-size: 1rem;"><i
+                                class="fas fa-tags" style="color: var(--highlight-color);"></i> Atouts & Spécialités
+                        </div>
+                        <div class="soft-skills-tags">
+                            <div class="soft-skill-badge"><i class="fas fa-brain badge-icon"></i> NSI / Maths</div>
+                            <div class="soft-skill-badge"><i class="fas fa-lightbulb badge-icon"></i> Créatif</div>
+                            <div class="soft-skill-badge"><i class="fas fa-running badge-icon"></i> Autodidacte</div>
+                            <div class="soft-skill-badge"><i class="fas fa-sync-alt badge-icon"></i> Polyvalent</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact-view" class="view-container hidden">
+            <div class="header-bar" style="justify-content: flex-end;">
+                <div class="clock-widget"><i class="far fa-clock"></i> <span id="clockTime3">--:--</span></div>
+            </div>
+            <div class="projects-layout">
+                <div class="back-zone">
+                    <div class="parent-jacket-ghost sfx-hover sfx-back" id="backToHomeFromContact">
+                        <i class="far fa-paper-plane"></i>
+                    </div>
+                    <i class="fas fa-chevron-left nav-arrow"></i>
+                </div>
+                <div class="wiiu-panel-container">
+                    <h1 class="panel-title">Nouveau Message</h1>
+                    <form class="wiiu-form" id="contactForm">
+                        <div class="form-group"><label>Sujet</label><input type="text" name="subject"
+                                placeholder="Projet de montage, Collab..." class="wiiu-input sfx-hover" required></div>
+                        <div class="form-group"><label>Votre Email</label><input type="email" name="email"
+                                placeholder="contact@exemple.com" class="wiiu-input sfx-hover" required></div>
+                        <div class="form-group full-height"><label>Message</label><textarea name="message"
+                                placeholder="Écrivez votre message ici..." class="wiiu-input wiiu-textarea sfx-hover"
+                                required></textarea></div>
+                        <button type="submit" class="wiiu-btn-action sfx-hover sfx-click" id="submitBtn">Envoyer <i
+                                class="fas fa-paper-plane"></i></button>
+                        <p id="formStatus"
+                            style="font-weight:700; text-align:center; height:20px; color: var(--nintendo-blue);"></p>
+                    </form>
+                </div>
+                <div class="player-card-zone">
+                    <div class="player-card">
+                        <div class="player-header">
+                            <img src="assets/pdp.png" class="player-avatar" alt="Loïc">
+                            <div class="player-id"><span class="pid-name">Loïc Lefranc</span><span class="pid-tag">ID:
+                                    Motion_Designer_83</span></div>
+                            <div class="online-badge">En ligne</div>
+                        </div>
+                        <div class="player-stats">
+                            <div class="stat-row">
+                                <div class="stat-icon email-icon"><i class="fas fa-at"></i></div>
+                                <div class="stat-info"><span class="stat-label">Email</span><a
+                                        href="mailto:loic.lefranc83@gmail.com"
+                                        class="stat-value sfx-hover">loic.lefranc83@gmail.com</a></div>
+                            </div>
+                            <div class="stat-row">
+                                <div class="stat-icon phone-icon"><i class="fas fa-phone-alt"></i></div>
+                                <div class="stat-info"><span class="stat-label">Téléphone</span><span
+                                        class="stat-value sfx-hover">07 67 85 16 03</span></div>
+                            </div>
+                        </div>
+                        <div class="mii-mood"><i class="fas fa-smile-wink"></i> Dispo pour freelance !</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="video-details-view" class="view-container hidden">
+            <div class="header-bar" style="justify-content: flex-end;">
+                <div class="clock-widget"><i class="far fa-clock"></i> <span id="clockTimeVideo">--:--</span></div>
+            </div>
+            <div class="projects-layout">
+                <div class="back-zone">
+                    <div class="parent-jacket-ghost sfx-hover sfx-back" id="backToProjectsFromVideo">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <i class="fas fa-chevron-left nav-arrow"></i>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-column">
+                        <h2><i class="fas fa-star" style="color: var(--highlight-color);"></i> Mon Dernier Travail</h2>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/tRiDksGNkFs" title="YouTube video player"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                        <p style="margin-top: 15px; font-size: 0.95rem; color: #666; line-height: 1.5;">
+                            J'accorde une importance particulière au rythme et au
+                            sound design pour maximiser la rétention.
+                        </p>
+                    </div>
+
+                    <div class="video-column">
+                        <h2><i class="fas fa-list" style="color: var(--nintendo-blue);"></i> Galerie de Montages</h2>
+                        <div class="playlist-container">
+                            <iframe
+                                src="https://www.youtube.com/embed/videoseries?list=PLcknJiZyulEx4fLZy3M7K1MY5SASG70F4"
+                                title="YouTube video player"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="motion-design-view" class="view-container hidden">
+            <div class="header-bar" style="justify-content: flex-end;">
+                <div class="clock-widget"><i class="far fa-clock"></i> <span id="clockTimeMotion">--:--</span></div>
+            </div>
+            <div class="projects-layout">
+                <div class="back-zone">
+                    <div class="parent-jacket-ghost sfx-hover sfx-back" id="backToProjectsFromMotion">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <i class="fas fa-chevron-left nav-arrow"></i>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-column">
+                        <h2><i class="fas fa-feather-alt" style="color: var(--nintendo-green);"></i> Motion Design
+                            Perroquet</h2>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/l3IjfegmT8k" title="Motion Design Perroquet"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                        <p style="margin-top: 15px; font-size: 0.95rem; color: #666; line-height: 1.5;">
+                            Animation fluide et dynamique mettant en scène un perroquet. Travail sur les courbes de
+                            bézier et l'élasticité.
+                        </p>
+                    </div>
+
+                    <div class="video-column">
+                        <h2><i class="fas fa-book-open" style="color: var(--nintendo-blue);"></i> Motion Design Théorie
+                        </h2>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/LmAgAQdR4FI" title="Motion Design Theorie"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                        <p style="margin-top: 15px; font-size: 0.95rem; color: #666; line-height: 1.5;">
+                            Théorie illustrée et expliquée en cours. Utilisation de la typographie
+                            cinétique et des transitions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="miniatures-view" class="view-container hidden">
+            <div class="header-bar" style="justify-content: flex-end;">
+                <div class="clock-widget"><i class="far fa-clock"></i> <span id="clockTimeMiniatures">--:--</span></div>
+            </div>
+            <div class="projects-layout">
+                <div class="back-zone">
+                    <div class="parent-jacket-ghost sfx-hover sfx-back" id="backToProjectsFromMiniatures">
+                        <i class="fas fa-th"></i>
+                    </div>
+                    <i class="fas fa-chevron-left nav-arrow"></i>
+                </div>
+
+                <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                    <h2 style="margin-bottom: 20px; font-size: 2rem; color: #333;"><i class="fas fa-images"
+                            style="color: var(--nintendo-purple);"></i> Galerie Miniatures</h2>
+                    <div class="miniatures-grid" id="miniaturesGrid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="lightbox-overlay" id="lightboxModal">
+        <div class="lightbox-close sfx-hover sfx-click" id="lightboxClose"><i class="fas fa-times"></i></div>
+        <div class="lightbox-content">
+            <img src="" alt="Full view" class="lightbox-img" id="lightboxImg">
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="showreelModal">
+        <div class="video-modal-content">
+            <div class="video-frame">
+                <div class="video-header">
+                    <div class="video-title"><i class="fas fa-tools"></i> Work In Progress</div>
+                    <button class="close-video-btn sfx-hover sfx-click" id="closeShowreelBtn">Quitter</button>
+                </div>
+                <div class="video-wrapper">
+                    <div class="wip-screen">
+                        <i class="fas fa-hard-hat wip-icon"></i>
+                        <h2 style="font-weight: 800; font-size: 2rem;">Contenu en préparation</h2>
+                        <p style="opacity: 0.7; font-weight: 600;">Revenez très bientôt pour découvrir ma nouvelle démo
+                            !</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cvViewerModal">
+        <div class="ishade-card large-viewer">
+            <div class="viewer-header">
+                <h2 class="viewer-title">Curriculum Vitae (Visionneuse)</h2>
+                <a href="assets/Parcours/LoicLefrancCV.pdf" download="LoicLefrancCV.pdf"
+                    class="wiiu-btn-action download-in-viewer sfx-click"><i class="fas fa-file-download"></i>
+                    Télécharger</a>
+            </div>
+            <div class="cv-viewer-content">
+                <iframe src="assets/Parcours/LoicLefrancCV.pdf#toolbar=0&navpanes=0&view=FitH" frameborder="0"></iframe>
+            </div>
+            <button class="close-btn modal-close sfx-hover sfx-click">Fermer</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="aboutModal">
+        <div class="ishade-card">
+            <div class="ishade-header">
+                <div class="speech-bubble">Prêt à collaborer avec vous !</div>
+                <div class="pdp-container"><img src="assets/pdp.png" class="ishade-pdp" alt="Loïc Lefranc">
+                    <div class="status-dot"></div>
+                </div>
+                <div class="ishade-info">
+                    <h2>Loïc Lefranc</h2>
+                    <div class="ishade-socials">
+                        <a href="https://www.instagram.com/loic.lfc/" target="_blank" class="sfx-hover sfx-click"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://fr.linkedin.com/in/lo%C3%AFc-lefranc-8ab849389" target="_blank"
+                            class="sfx-hover sfx-click"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="ishade-section">
+                <div class="ishade-section-title"><span>Logiciels maitrisés</span><i class="fas fa-laptop-code"
+                        style="color:#FFD700"></i></div>
+                <div class="software-grid">
+                    <div class="adobe-box adobe-pr">Pr</div>
+                    <div class="adobe-box adobe-ae">Ae</div>
+                    <div class="adobe-box adobe-ps">Ps</div>
+                    <div class="adobe-box adobe-ai">Ai</div>
+                </div>
+            </div>
+            <div class="ishade-section">
+                <div class="ishade-section-title"><span>Compétences</span><i class="fas fa-trophy"
+                        style="color:#FFD700"></i></div>
+                <div class="skills-grid">
+                    <div class="skill-tag">Montage Dynamique</div>
+                    <div class="skill-tag">Motion Design</div>
+                    <div class="skill-tag">Sound Design</div>
+                    <div class="skill-tag">Colorimétrie</div>
+                    <div class="skill-tag">Storytelling</div>
+                </div>
+            </div>
+            <button class="close-btn modal-close sfx-hover sfx-click">Fermer</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="collabModal">
+        <div class="ishade-card">
+            <h2 style="margin-bottom:20px; text-align:center;">Ils m'ont fait confiance</h2>
+            <div class="collab-list">
+                <div class="review-card"><img src="assets/Collaborateurs/nexan.jpg" class="review-pdp" alt="Nexan">
+                    <div class="review-content">
+                        <div class="review-header"><span class="r-name">Nexan</span><span class="r-sub">Streamer |
+                                12k</span></div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="review-text">"Il a réalisé une vingtaine de projets avec moi. Son travail est
+                            qualitatif et professionnel. Jamais de retard, toujours à l’écoute, il maîtrise parfaitement
+                            tous ses outils. Je le recommande à 100 % ! Ce fut un réel plaisir de travailler avec lui,
+                            que je considère désormais comme un pote."</p>
+                    </div>
+                </div>
+                <div class="review-card"><img src="assets/Collaborateurs/nagatow.jpg" class="review-pdp" alt="Nagatow">
+                    <div class="review-content">
+                        <div class="review-header"><span class="r-name">Nagatow</span><span class="r-sub">Streamer |
+                                75k</span></div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="review-text">"On a collaboré pour une vidéo de 1h, elle est très dynamique, j’ai pas
+                            vu le temps passer alors que je connaissais tout les moments, ça se voit qu'il a pris du
+                            temps pour choisir les différents passage pour trier l’inutile de l’utile, et ça c’est rare
+                            dans le milieu du montage. Très bon monteur, je recontacterai probablement pour d’autres
+                            projets."</p>
+                    </div>
+                </div>
+                <div class="review-card"><img src="assets/Collaborateurs/minsqa.jpg" class="review-pdp" alt="Minsqa">
+                    <div class="review-content">
+                        <div class="review-header"><span class="r-name">Minsqa</span><span class="r-sub">Vidéaste |
+                                400k</span></div>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+            </div>
+            <button class="close-btn modal-close sfx-hover sfx-click">Retour</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
